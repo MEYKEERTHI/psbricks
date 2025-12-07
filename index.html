@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PS Bricks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Main Navigation View -->
+    <div id="main-menu" class="view active">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo-container">
+            <div class="logo-icon">🧱</div>
+            <h1>PS BRICKS</h1>
+          </div>
+        </div>
+        <div class="button-group">
+          <button
+            class="main-btn btn-order-book"
+            onclick="navigateToSection('order-book')"
+          >
+            <span class="btn-icon">📋</span>
+            <span class="btn-text">Order Book</span>
+          </button>
+          <button
+            class="main-btn btn-ordered"
+            onclick="navigateToSection('ordered')"
+          >
+            <span class="btn-icon">📦</span>
+            <span class="btn-text">Ordered</span>
+          </button>
+          <button
+            class="main-btn btn-delivered"
+            onclick="navigateToSection('delivered')"
+          >
+            <span class="btn-icon">✅</span>
+            <span class="btn-text">Delivered</span>
+          </button>
+          <button class="main-btn report-btn" onclick="navigateToReport()">
+            <span class="btn-icon">📊</span>
+            <span class="btn-text">Total Bricks Report</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Page View (Order Book, Ordered, Delivered) -->
+    <div id="section-page" class="view">
+      <div class="container">
+        <h1 id="section-title"></h1>
+        <div class="button-group">
+          <button class="section-btn" onclick="navigateToViewRecords()">
+            <span class="btn-icon">👁️</span>
+            <span>View Records</span>
+          </button>
+          <button class="section-btn" onclick="navigateToAddRecord()">
+            <span class="btn-icon">➕</span>
+            <span>Add New Record</span>
+          </button>
+        </div>
+        <button class="back-btn" onclick="navigateToMain()">
+          <span class="btn-icon">←</span>
+          <span>Back to Main Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- View Records Page -->
+    <div id="view-records-page" class="view">
+      <div class="container">
+        <h1 id="view-records-title">View Records</h1>
+        <div id="records-container">
+          <table id="records-table">
+            <thead>
+              <tr>
+                <th>Customer Name</th>
+                <th>Phone No</th>
+                <th>Place</th>
+                <th>6" Brick Count</th>
+                <th>8" Brick Count</th>
+                <th>Date of Order</th>
+                <th>Date of Delivery</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="records-tbody">
+              <!-- Records will be populated here -->
+            </tbody>
+          </table>
+          <div id="no-records" class="no-records">No records found</div>
+        </div>
+        <button class="back-btn" onclick="navigateBackFromViewRecords()">
+          <span class="btn-icon">←</span>
+          <span>Back</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Total Bricks Report Page -->
+    <div id="report-page" class="view">
+      <div class="container">
+        <h1>Total Bricks Report</h1>
+        <form id="report-form" onsubmit="handleReportSubmit(event)">
+          <div class="form-group">
+            <label for="fromDate">From Date:</label>
+            <input type="date" id="fromDate" name="fromDate" required />
+          </div>
+
+          <div class="form-group">
+            <label for="toDate">To Date:</label>
+            <input type="date" id="toDate" name="toDate" required />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="submit-btn">
+              <span class="btn-icon">📊</span>
+              <span>Generate Report</span>
+            </button>
+            <button type="button" class="cancel-btn" onclick="navigateToMain()">
+              <span class="btn-icon">←</span>
+              <span>Back to Main Menu</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="report-results" class="report-results" style="display: none">
+          <h2>Report Results</h2>
+          <div class="report-summary">
+            <div class="summary-card card-6inch">
+              <div class="card-icon">🧱</div>
+              <h3>6inch Bricks</h3>
+              <p class="summary-value" id="total6inch">0</p>
+            </div>
+            <div class="summary-card card-8inch">
+              <div class="card-icon">🧱</div>
+              <h3>8inch Bricks</h3>
+              <p class="summary-value" id="total8inch">0</p>
+            </div>
+            <div class="summary-card total-card">
+              <div class="card-icon">📊</div>
+              <h3>Total Bricks</h3>
+              <p class="summary-value" id="totalBricks">0</p>
+            </div>
+          </div>
+          <div id="report-details" class="report-details"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add/Edit Record Form -->
+    <div id="form-page" class="view">
+      <div class="container">
+        <h1 id="form-title">Add New Record</h1>
+        <form id="record-form" onsubmit="handleFormSubmit(event)">
+          <div class="form-group">
+            <label for="customerName">Customer Name:</label>
+            <input type="text" id="customerName" name="customerName" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phoneNo">Phone No:</label>
+            <input type="tel" id="phoneNo" name="phoneNo" required />
+          </div>
+
+          <div class="form-group">
+            <label for="place">Place:</label>
+            <input type="text" id="place" name="place" required />
+          </div>
+
+          <div class="form-group">
+            <label for="brick6inchCount">6inch Brick Count:</label>
+            <input
+              type="number"
+              id="brick6inchCount"
+              name="brick6inchCount"
+              min="0"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="brick8inchCount">8inch Brick Count:</label>
+            <input
+              type="number"
+              id="brick8inchCount"
+              name="brick8inchCount"
+              min="0"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="dateOfOrder">Date of Order:</label>
+            <input type="date" id="dateOfOrder" name="dateOfOrder" required />
+          </div>
+
+          <div class="form-group">
+            <label for="dateOfDelivery">Date of Delivery:</label>
+            <input
+              type="date"
+              id="dateOfDelivery"
+              name="dateOfDelivery"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="status">Status:</label>
+            <select id="status" name="status" required>
+              <option value="pending">Pending</option>
+              <option value="ordered">Ordered</option>
+              <option value="delivered">Delivered</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="submit-btn">
+              <span class="btn-icon">💾</span>
+              <span>Save</span>
+            </button>
+            <button
+              type="button"
+              class="cancel-btn"
+              onclick="navigateBackFromForm()"
+            >
+              <span class="btn-icon">✖️</span>
+              <span>Cancel</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
